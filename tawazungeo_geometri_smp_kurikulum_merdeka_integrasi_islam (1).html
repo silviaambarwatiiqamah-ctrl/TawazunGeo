@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TawazunGeo — Geometri SMP Kurikulum Merdeka &amp; Integrasi Islam</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    html[data-theme="emerald"] {
+      --bg-page: #f2f7f4;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-main: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --accent: #047857;
+      --accent-hover: #065f46;
+      --accent-soft: #ecfdf5;
+      --accent-soft-border: #a7f3d0;
+      --accent-text: #065f46;
+      --nav-bg: #ffffff;
+      --topbar-bg: #03291f;
+      --input-bg: #ffffff;
+    }
+    html[data-theme="nabawi"] {
+      --bg-page: #0b1120;
+      --bg-surface: #111c33;
+      --bg-subtle: #182644;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --border-main: #2a4066;
+      --border-soft: #1e3152;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #162a4a;
+      --accent-soft-border: #38bdf8;
+      --accent-text: #7dd3fc;
+      --nav-bg: #0f172a;
+      --topbar-bg: #050a14;
+      --input-bg: #0f172a;
+    }
+    html[data-theme="andalusia"] {
+      --bg-page: #fdf6ee;
+      --bg-surface: #fffcf8;
+      --bg-subtle: #f7ebdc;
+      --text-primary: #2d1b10;
+      --text-secondary: #6d4b38;
+      --border-main: #e2c5a8;
+      --border-soft: #eedac5;
+      --accent: #b45309;
+      --accent-hover: #92400e;
+      --accent-soft: #fef3c7;
+      --accent-soft-border: #fcd34d;
+      --accent-text: #92400e;
+      --nav-bg: #fffaf3;
+      --topbar-bg: #4a1a09;
+      --input-bg: #fffcf8;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .font-arab {
+      font-family: 'Amiri', serif;
+    }
+    .t-topbar {
+      background-color: var(--topbar-bg);
+    }
+    .t-surface {
+      background-color: var(--bg-surface);
+      border-color: var(--border-main);
+    }
+    .t-subtle {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-soft);
+    }
+    .t-nav {
+      background-color: var(--nav-bg);
+      border-color: var(--border-soft);
+    }
+    .t-text {
+      color: var(--text-primary);
+    }
+    .t-muted {
+      color: var(--text-secondary);
+    }
+    .t-accent-btn {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+    .t-accent-btn:hover {
+      background-color: var(--accent-hover);
+    }
+    .t-accent-soft {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-soft-border);
+      color: var(--accent-text);
+    }
+    .t-accent-text {
+      color: var(--accent-text);
+    }
+    .t-input {
+      background-color: var(--input-bg);
+      border-color: var(--border-main);
+      color: var(--text-primary);
+    }
+
+    .hero-emerald {
+      background-color: #064e3b;
+      background-image: radial-gradient(rgba(217, 179, 89, 0.18) 1.5px, transparent 1.5px),
+                        radial-gradient(rgba(217, 179, 89, 0.1) 1.5px, #064e3b 1.5px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+    .hero-nabawi {
+      background-color: #0f172a;
+      background-image: radial-gradient(rgba(56, 189, 248, 0.18) 1.5px, transparent 1.5px),
+                        radial-gradient(rgba(251, 191, 36, 0.12) 1.5px, #0f172a 1.5px);
+      background-size: 30px 30px;
+      background-position: 0 0, 15px 15px;
+    }
+    .hero-andalusia {
+      background-color: #7c2d12;
+      background-image: radial-gradient(rgba(253, 224, 71, 0.18) 1.5px, transparent 1.5px),
+                        radial-gradient(rgba(251, 146, 60, 0.12) 1.5px, #7c2d12 1.5px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+    }
+
+    .tab-scroll::-webkit-scrollbar { height: 5px; }
+    .tab-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+    input[type="range"] { accent-color: var(--accent); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Utility Bar: Tema Visual Keseluruhan & Info Akses Laptop -->
+  <div class="t-topbar text-slate-200 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-bold border border-amber-300/30">TawazunGeo</span>
+        <span class="text-slate-300">Web Geometri SMP Kurikulum Merdeka (Siap Akses Laptop &amp; Seluler)</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-slate-300 font-medium">Tema Keseluruhan Web:</span>
+        <button type="button" data-theme="emerald" class="theme-btn px-3 py-1 rounded-lg font-semibold bg-amber-400 text-slate-950 border border-amber-300 transition">Zamrud</button>
+        <button type="button" data-theme="nabawi" class="theme-btn px-3 py-1 rounded-lg font-semibold bg-white/10 text-slate-200 border border-white/15 hover:bg-white/20 transition">Malam Nabawi</button>
+        <button type="button" data-theme="andalusia" class="theme-btn px-3 py-1 rounded-lg font-semibold bg-white/10 text-slate-200 border border-white/15 hover:bg-white/20 transition">Andalusia</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Hero -->
+  <header id="hero-header" class="hero-emerald text-white shadow-lg transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/20 text-amber-200 border border-amber-300/30">
+              Kurikulum Merdeka • Fase D (SMP Kelas VII)
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-white border border-white/20">
+              Tema 7: Geometri dalam Al-Qur'an
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-white border border-white/20">
+              1 Bab Lengkap • 5 Pertemuan (12 JP)
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+            TawazunGeo: Eksplorasi Bangun Datar &amp; Keselarasan Islam
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-white/85 max-w-2xl">
+            Media belajar interaktif Bab <strong>Segitiga dan Segiempat</strong> terintegrasi nilai Al-Qur'an, dilengkapi alat peraga geometri &amp; GeoGebra, kuis akhir pertemuan, dan ulangan akhir bab.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2.5">
+            <button type="button" id="toggle-tp-btn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-900 hover:bg-amber-100 transition shadow-sm">
+              Tujuan Pembelajaran (CP &amp; TP)
+            </button>
+            <button type="button" id="toggle-guide-btn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 text-slate-950 hover:bg-amber-300 transition shadow-sm">
+              Cara Penggunaan Web
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Card -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 min-w-[260px] shrink-0">
+          <div class="flex items-center justify-between text-xs font-medium text-white/90 mb-1.5">
+            <span>Progres 1 Bab</span>
+            <span id="progress-text" class="font-bold text-amber-300">0 / 5 Selesai</span>
+          </div>
+          <div class="w-full h-2.5 bg-black/30 rounded-full overflow-hidden mb-3">
+            <div id="progress-bar" class="h-full bg-amber-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="grid grid-cols-5 gap-1.5 text-center text-[11px] font-semibold" id="progress-pills">
+            <span data-pill="1" class="py-1 rounded bg-white/10 text-white/90">P1</span>
+            <span data-pill="2" class="py-1 rounded bg-white/10 text-white/90">P2</span>
+            <span data-pill="3" class="py-1 rounded bg-white/10 text-white/90">P3</span>
+            <span data-pill="4" class="py-1 rounded bg-white/10 text-white/90">P4</span>
+            <span data-pill="5" class="py-1 px-1 rounded bg-white/10 text-white/90 truncate">Ujian</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Collapsible Info Panels: Tujuan Pembelajaran & Cara Penggunaan -->
+  <section id="info-panels-wrapper" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <!-- Panel Tujuan Pembelajaran Lengkap -->
+    <div id="panel-tp" class="hidden t-surface rounded-2xl border p-5 sm:p-6 shadow-sm space-y-4">
+      <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-soft);">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider t-accent-text">Kurikulum Merdeka • Fase D (Kelas VII SMP)</span>
+          <h2 class="text-lg font-bold t-text">Capaian Pembelajaran (CP) &amp; Tujuan Pembelajaran (TP) Lengkap</h2>
+        </div>
+        <button type="button" id="close-tp-btn" class="px-3 py-1 rounded-lg text-xs font-semibold t-subtle border t-muted hover:opacity-80">Tutup</button>
+      </div>
+      <div class="p-3.5 rounded-xl border t-accent-soft text-xs sm:text-sm">
+        <strong>Capaian Pembelajaran (Elemen Geometri):</strong> Peserta didik dapat menjelaskan sifat-sifat kekongruenan dan kesebangunan pada segitiga dan segiempat, serta menggunakannya untuk menyelesaikan masalah kontekstual (luas, keliling, simetri, dan perancangan bangun datar) yang terintegrasi dengan nilai keteraturan dan keseimbangan dalam Islam.
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="p-3.5 rounded-xl t-subtle border">
+          <p class="font-bold t-accent-text">Pertemuan 1 (2 JP) — Sifat Bangun Datar</p>
+          <p class="t-muted mt-1">Mengidentifikasi dan membedakan sifat sisi, sudut, dan diagonal segitiga serta segiempat melalui pengamatan ornamen masjid (QS. Al-Mulk: 3–4).</p>
+        </div>
+        <div class="p-3.5 rounded-xl t-subtle border">
+          <p class="font-bold t-accent-text">Pertemuan 2 (3 JP) — Keliling &amp; Luas</p>
+          <p class="t-muted mt-1">Menghitung keliling dan luas segitiga serta segiempat untuk menyelesaikan masalah nyata seperti kebutuhan karpet shaf dan keramik wudhu (QS. Al-Qamar: 49).</p>
+        </div>
+        <div class="p-3.5 rounded-xl t-subtle border">
+          <p class="font-bold t-accent-text">Pertemuan 3 (2 JP) — Gabungan &amp; Simetri</p>
+          <p class="t-muted mt-1">Menganalisis luas gabungan bangun datar serta menentukan simetri lipat dan simetri putar pada pola mozaik Islami/girih (QS. Al-Infitar: 7).</p>
+        </div>
+        <div class="p-3.5 rounded-xl t-subtle border">
+          <p class="font-bold t-accent-text">Pertemuan 4 (3 JP) — Proyek Denah Mushola</p>
+          <p class="t-muted mt-1">Merancang denah gabungan bangun datar mushola sekolah dan menghitung estimasi kapasitas jamaah secara akurat (QS. At-Taubah: 18).</p>
+        </div>
+      </div>
+      <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/40 text-xs sm:text-sm t-text">
+        <strong>Pertemuan 5 (2 JP) — Ulangan Akhir Bab:</strong> Mengukur ketercapaian seluruh tujuan pembelajaran secara sumatif (KKM 75) dan menumbuhkan kesadaran reflektif atas keteraturan ciptaan Allah.
+      </div>
+    </div>
+
+    <!-- Panel Cara Penggunaan Web -->
+    <div id="panel-guide" class="hidden t-surface rounded-2xl border p-5 sm:p-6 shadow-sm space-y-4">
+      <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-soft);">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider t-accent-text">Panduan Siswa &amp; Guru</span>
+          <h2 class="text-lg font-bold t-text">Cara Penggunaan Web Pembelajaran TawazunGeo</h2>
+        </div>
+        <button type="button" id="close-guide-btn" class="px-3 py-1 rounded-lg text-xs font-semibold t-subtle border t-muted hover:opacity-80">Tutup</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+        <div class="p-3.5 rounded-xl t-subtle border space-y-1.5">
+          <span class="inline-block px-2 py-0.5 rounded t-accent-btn font-bold">Langkah 1</span>
+          <p class="font-bold t-text">Pilih Pertemuan</p>
+          <p class="t-muted">Gunakan tab <strong>Pertemuan 1 s.d. 5</strong> sesuai alokasi 12 JP. Cek tujuan pembelajaran di banner atas.</p>
+        </div>
+        <div class="p-3.5 rounded-xl t-subtle border space-y-1.5">
+          <span class="inline-block px-2 py-0.5 rounded t-accent-btn font-bold">Langkah 2</span>
+          <p class="font-bold t-text">Pahami Materi &amp; Ayat</p>
+          <p class="t-muted">Baca materi geometri, buka tombol <strong>Rumus Cepat</strong> jika perlu, dan renungkan kotak <strong>Tadabbur Al-Qur'an</strong>.</p>
+        </div>
+        <div class="p-3.5 rounded-xl t-subtle border space-y-1.5">
+          <span class="inline-block px-2 py-0.5 rounded bg-amber-600 text-white font-bold">Langkah 3</span>
+          <p class="font-bold t-text">Uji Alat Peraga</p>
+          <p class="t-muted">Geser <em>slider</em> pada <strong>Simulasi Interaktif Web</strong> (bisa offline di laptop) atau klik tab <strong>Applet GeoGebra</strong>.</p>
+        </div>
+        <div class="p-3.5 rounded-xl t-subtle border space-y-1.5">
+          <span class="inline-block px-2 py-0.5 rounded bg-indigo-600 text-white font-bold">Langkah 4</span>
+          <p class="font-bold t-text">Kerjakan Quiz</p>
+          <p class="t-muted">Di akhir tiap pertemuan, jawab 5 soal kuis lalu klik <strong>Periksa Jawaban</strong> untuk melihat skor dan pembahasan.</p>
+        </div>
+        <div class="p-3.5 rounded-xl t-subtle border space-y-1.5">
+          <span class="inline-block px-2 py-0.5 rounded bg-slate-900 text-amber-300 font-bold">Langkah 5</span>
+          <p class="font-bold t-text">Ulangan &amp; Refleksi</p>
+          <p class="t-muted">Buka <strong>Pertemuan 5</strong>, aktifkan timer 25 menit, kerjakan 12 soal sumatif (KKM 75), dan isi refleksi siswa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navigation Tabs -->
+  <nav class="t-nav border-b sticky top-0 z-30 shadow-sm mt-6 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2 overflow-x-auto tab-scroll py-3" id="meeting-tabs" role="tablist">
+        <button type="button" data-tab="1" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2">
+          <span>Pertemuan 1</span>
+          <span class="text-xs opacity-85 font-normal">(2 JP)</span>
+        </button>
+        <button type="button" data-tab="2" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2">
+          <span>Pertemuan 2</span>
+          <span class="text-xs opacity-80 font-normal">(3 JP)</span>
+        </button>
+        <button type="button" data-tab="3" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2">
+          <span>Pertemuan 3</span>
+          <span class="text-xs opacity-80 font-normal">(2 JP)</span>
+        </button>
+        <button type="button" data-tab="4" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2">
+          <span>Pertemuan 4</span>
+          <span class="text-xs opacity-80 font-normal">(3 JP)</span>
+        </button>
+        <button type="button" data-tab="5" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2">
+          <span>Pertemuan 5: Ulangan Akhir Bab</span>
+          <span class="text-xs opacity-80 font-normal">(2 JP)</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Banner Ringkas Pertemuan Aktif -->
+    <section id="meeting-banner" class="t-surface rounded-2xl border p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 transition-colors">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider t-accent-text mb-1">
+          <span id="banner-badge">Pertemuan 1 • 2 JP (2 × 40 Menit)</span>
+        </div>
+        <h2 id="banner-title" class="text-xl font-bold t-text">Sifat &amp; Jenis Segitiga dan Segiempat pada Ornamen Masjid</h2>
+        <p id="banner-goal" class="text-sm t-muted mt-1">Tujuan Pembelajaran: Mengidentifikasi sifat sisi dan sudut bangun datar melalui pengamatan pola arsitektur masjid.</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="banner-status" class="px-3 py-1.5 rounded-lg text-xs font-semibold t-subtle border t-muted">
+          Belum Dikerjakan
+        </span>
+      </div>
+    </section>
+
+    <!-- CONTENT FOR MEETINGS 1 - 4 -->
+    <div id="regular-meeting-view" class="space-y-6">
+
+      <!-- Section 1: Materi & Integrasi Islam -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 t-surface rounded-2xl border p-5 sm:p-6 shadow-sm space-y-4 transition-colors">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg t-accent-soft border flex items-center justify-center font-bold text-sm">1</span>
+              <h3 class="text-lg font-bold t-text">Materi Inti Geometri</h3>
+            </div>
+            <button type="button" id="toggle-formula-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold t-accent-soft border hover:opacity-90 transition">
+              Lihat Rumus Cepat
+            </button>
+          </div>
+          <div id="quick-formula-box" class="hidden p-3.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-xs t-text space-y-1">
+            <p class="font-bold">Ringkasan Rumus Bab Segitiga &amp; Segiempat:</p>
+            <p>• <strong>Segitiga:</strong> Jumlah sudut = 180° | <em>L</em> = &frac12; &times; a &times; t | <em>K</em> = a + b + c</p>
+            <p>• <strong>Persegi:</strong> <em>L</em> = s&sup2; | <em>K</em> = 4s &nbsp;|&nbsp; <strong>Persegi Panjang:</strong> <em>L</em> = p &times; l | <em>K</em> = 2(p + l)</p>
+            <p>• <strong>Belah Ketupat:</strong> <em>L</em> = &frac12; &times; d1 &times; d2 &nbsp;|&nbsp; <strong>Trapesium:</strong> <em>L</em> = &frac12; &times; (a + b) &times; t</p>
+          </div>
+          <div id="materi-content" class="text-sm sm:text-base t-muted leading-relaxed space-y-3"></div>
+        </div>
+
+        <aside id="quran-aside" class="bg-gradient-to-br from-emerald-900 to-emerald-800 text-white rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4 transition-all">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 text-xs font-semibold border border-amber-300/30">
+              Tadabbur &amp; Integrasi Al-Qur'an
+            </div>
+            <p id="quran-ref" class="text-xs font-bold uppercase tracking-wider text-amber-200"></p>
+            <p id="quran-arab" class="font-arab text-xl sm:text-2xl leading-loose text-right text-amber-100" dir="rtl"></p>
+            <p id="quran-trans" class="text-xs sm:text-sm italic text-white/90 leading-relaxed"></p>
+          </div>
+          <div class="pt-3 border-t border-white/15">
+            <p class="text-xs font-semibold text-amber-300 mb-1">Koneksi Matematika &amp; Islam:</p>
+            <p id="quran-connect" class="text-xs sm:text-sm text-white/90 leading-relaxed"></p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Section 2: Alat Peraga Geometri / GeoGebra -->
+      <section class="t-surface rounded-2xl border p-5 sm:p-6 shadow-sm space-y-4 transition-colors">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-500 border border-amber-400/30 flex items-center justify-center font-bold text-sm">2</span>
+            <div>
+              <h3 class="text-lg font-bold t-text">Alat Peraga Geometri Interaktif</h3>
+              <p id="lab-subtitle" class="text-xs t-muted">Geser kontrol di bawah untuk mengeksplorasi bentuk dan ukuran secara langsung.</p>
+            </div>
+          </div>
+          <div class="inline-flex rounded-xl t-subtle border p-1 self-start sm:self-auto">
+            <button type="button" id="mode-canvas-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold t-accent-btn shadow-sm transition">
+              Simulasi Interaktif Web
+            </button>
+            <button type="button" id="mode-ggb-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold t-muted hover:opacity-80 transition">
+              Applet GeoGebra
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode A: Built-in Interactive Canvas Lab -->
+        <div id="canvas-lab-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 t-subtle rounded-xl border p-4 space-y-4">
+            <div id="lab-controls" class="space-y-3"></div>
+            <div id="lab-readout" class="t-surface rounded-xl border p-3.5 space-y-1.5 text-sm"></div>
+          </div>
+          <div class="lg:col-span-7 bg-slate-950 rounded-xl p-3 flex flex-col items-center justify-center relative overflow-hidden border border-slate-800">
+            <canvas id="geo-canvas" class="w-full rounded-lg bg-slate-950" style="height: 330px;"></canvas>
+            <p id="canvas-caption" class="mt-2 text-xs text-slate-300 text-center"></p>
+          </div>
+        </div>
+
+        <!-- Mode B: GeoGebra Embed -->
+        <div id="geogebra-panel" class="hidden space-y-3">
+          <div class="bg-amber-500/15 border border-amber-400/40 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <p id="ggb-instruction" class="text-xs sm:text-sm t-text"></p>
+            <a href="https://www.geogebra.org/geometry" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-amber-600 text-white text-xs font-semibold hover:bg-amber-700 transition">
+              Buka GeoGebra Tab Baru
+            </a>
+          </div>
+          <div class="w-full rounded-xl overflow-hidden border border-slate-300 bg-white" style="height: 450px;">
+            <iframe id="geogebra-frame" title="GeoGebra Geometry" class="w-full h-full border-0" loading="lazy" allowfullscreen></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Quiz Akhir Pertemuan -->
+      <section class="t-surface rounded-2xl border p-5 sm:p-6 shadow-sm space-y-5 transition-colors">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b pb-4" style="border-color: var(--border-soft);">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 border border-indigo-400/30 flex items-center justify-center font-bold text-sm">3</span>
+            <div>
+              <h3 class="text-lg font-bold t-text">Quiz Akhir Pertemuan <span id="quiz-meeting-num">1</span></h3>
+              <p class="text-xs t-muted">5 soal formatif untuk mengecek pemahaman sebelum lanjut ke pertemuan berikutnya.</p>
+            </div>
+          </div>
+          <span id="quiz-score-badge" class="hidden px-3 py-1.5 rounded-lg text-xs font-bold t-accent-soft border"></span>
+        </div>
+
+        <div id="quiz-container" class="space-y-5"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t" style="border-color: var(--border-soft);">
+          <p id="quiz-feedback-msg" class="text-sm t-muted">Pilih semua jawaban lalu klik periksa.</p>
+          <div class="flex items-center gap-2">
+            <button type="button" id="quiz-reset-btn" class="px-4 py-2 rounded-xl text-sm font-semibold t-subtle border t-muted hover:opacity-80 transition">
+              Ulangi Quiz
+            </button>
+            <button type="button" id="quiz-submit-btn" class="px-5 py-2 rounded-xl text-sm font-semibold t-accent-btn transition shadow-sm">
+              Periksa Jawaban
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- CONTENT FOR MEETING 5: ULANGAN AKHIR BAB -->
+    <div id="exam-view" class="hidden space-y-6">
+      <section class="t-surface rounded-2xl border p-5 sm:p-6 shadow-sm transition-colors">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b" style="border-color: var(--border-soft);">
+          <div>
+            <h3 class="text-xl font-bold t-text">Ulangan Akhir Bab: Segitiga &amp; Segiempat</h3>
+            <p class="text-sm t-muted mt-1">12 soal asesmen sumatif (Pertemuan 1–4) • KKM Ketuntasan: <strong>75</strong></p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="px-4 py-2 rounded-xl bg-slate-900 text-amber-300 font-mono text-base font-bold border border-slate-700" id="exam-timer">
+              25:00
+            </div>
+            <button type="button" id="exam-timer-toggle" class="px-3 py-2 rounded-xl text-xs font-semibold t-subtle border t-text hover:opacity-80 transition">
+              Mulai Timer
+            </button>
+          </div>
+        </div>
+
+        <div id="exam-result-box" class="hidden mt-5 rounded-2xl p-5 border"></div>
+        <div id="exam-questions-container" class="mt-6 space-y-6"></div>
+
+        <div class="mt-8 t-accent-soft border rounded-2xl p-5 space-y-3">
+          <h4 class="text-base font-bold">Refleksi Pembelajaran Kurikulum Merdeka</h4>
+          <p class="text-xs sm:text-sm opacity-90">Tuliskan refleksi singkat setelah mempelajari 1 bab penuh geometri dan integrasinya dalam Islam:</p>
+          <textarea id="reflection-input" rows="3" placeholder="Contoh: Saya jadi memahami bahwa konsep luas dan simetri tidak hanya untuk berhitung, tetapi juga mencerminkan keteraturan ciptaan Allah dalam arsitektur masjid..." class="w-full rounded-xl border t-input p-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"></textarea>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t" style="border-color: var(--border-soft);">
+          <p id="exam-status-msg" class="text-sm t-muted">Jawab seluruh 12 soal di atas sebelum mengumpulkan ulangan.</p>
+          <div class="flex items-center gap-2">
+            <button type="button" id="exam-reset-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold t-subtle border t-muted hover:opacity-80 transition">
+              Reset Ulangan
+            </button>
+            <button type="button" id="exam-submit-btn" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-amber-600 text-white hover:bg-amber-700 transition shadow-sm">
+              Kumpulkan Ulangan
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="t-nav border-t py-5 mt-8 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs t-muted">
+      <span><strong>TawazunGeo</strong> — Media Pembelajaran Integrasi Pendidikan Matematika &amp; Islam (Tema 7)</span>
+      <span>Kurikulum Merdeka • SMP Fase D (5 Pertemuan / 12 JP)</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg border border-slate-700 transition-opacity"></div>
+
+  <script>
+    const meetingsData = {
+      1: {
+        badge: "Pertemuan 1 • 2 JP (2 × 40 Menit)",
+        title: "Sifat & Jenis Segitiga dan Segiempat pada Ornamen Masjid",
+        goal: "Tujuan Pembelajaran: Mengidentifikasi dan membedakan sifat sisi, sudut, serta diagonal segitiga dan segiempat melalui pengamatan pola arsitektur masjid.",
+        materiHtml: `
+          <p>Dalam arsitektur masjid, bentuk <strong>segitiga</strong> dan <strong>segiempat</strong> muncul pada bingkai mihrab, menara, jendela kaligrafi, hingga ubin lantai.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-3">
+            <div class="p-3.5 rounded-xl t-subtle border">
+              <h4 class="font-bold t-accent-text text-sm mb-1">Segitiga (Jumlah sudut = 180°)</h4>
+              <ul class="text-xs space-y-1 t-muted list-disc pl-4">
+                <li><strong>Sama Sisi:</strong> 3 sisi sama panjang, tiap sudut 60°.</li>
+                <li><strong>Sama Kaki:</strong> 2 sisi sama panjang, 2 sudut alas sama besar.</li>
+                <li><strong>Siku-Siku:</strong> Salah satu sudutnya tepat 90° (tegak lurus).</li>
+              </ul>
+            </div>
+            <div class="p-3.5 rounded-xl t-subtle border">
+              <h4 class="font-bold t-accent-text text-sm mb-1">Segiempat (Jumlah sudut = 360°)</h4>
+              <ul class="text-xs space-y-1 t-muted list-disc pl-4">
+                <li><strong>Persegi:</strong> 4 sisi sama panjang, 4 sudut 90°, diagonal tegak lurus.</li>
+                <li><strong>Persegi Panjang:</strong> Sisi berhadapan sejajar &amp; sama panjang, 4 sudut 90°.</li>
+                <li><strong>Belah Ketupat &amp; Trapesium:</strong> Sering dipakai pada motif bintang/kaligrafi Islami.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="text-xs t-accent-soft border rounded-xl p-3">
+            <strong>Contoh Kontekstual:</strong> Sebuah bingkai kaligrafi di dinding masjid berbentuk segitiga sama kaki dengan sudut puncak 40°. Besar masing-masing sudut alasnya adalah <code>(180° - 40°) / 2 = 70°</code>.
+          </p>
+        `,
+        quran: {
+          ref: "QS. Al-Mulk (67): 3–4",
+          arab: "مَا تَرَى فِي خَلْقِ الرَّحْمَنِ مِنْ تَفَاوُتٍ",
+          trans: "\"Kamu sekali-kali tidak melihat pada ciptaan Tuhan Yang Maha Pemurah sesuatu yang tidak seimbang.\"",
+          connect: "Sifat-sifat bangun datar yang konsisten (seperti jumlah sudut segitiga selalu 180° dan sudut siku-siku tepat 90°) mencerminkan hukum keteraturan dan keseimbangan (tawazun) yang Allah tetapkan di alam semesta."
+        },
+        labSubtitle: "Pilih bentuk bangun datar, lalu geser slider untuk mengamati perubahan sisi, sudut, dan sifat geometrisnya.",
+        canvasCaption: "Alat Peraga 1: Eksplorasi Sifat Bangun Datar pada Ornamen Masjid",
+        ggbUrl: "https://www.geogebra.org/geometry?embed",
+        ggbInstruction: "Gunakan tool Polygon di GeoGebra untuk menggambar segitiga dan segiempat, lalu gunakan Angle tool untuk membuktikan jumlah sudut dalamnya (180° dan 360°).",
+        quiz: [
+          { q: "Sebuah hiasan kaligrafi berbentuk segitiga sama kaki memiliki sudut puncak sebesar 50°. Berapakah besar masing-masing sudut alasnya?", options: ["55°", "65°", "75°", "130°"], ans: 1, exp: "Jumlah sudut segitiga adalah 180°. Sisa sudut alas = 180° - 50° = 130°. Karena sama kaki, masing-masing sudut alas = 130° ÷ 2 = 65°." },
+          { q: "Ubin lantai serambi masjid berbentuk belah ketupat. Sifat manakah yang PASTI dimiliki oleh belah ketupat tersebut?", options: ["Keempat sudutnya selalu 90°", "Keempat sisinya sama panjang dan diagonalnya berpotongan tegak lurus", "Hanya memiliki sepasang sisi sejajar", "Kedua diagonalnya selalu sama panjang"], ans: 1, exp: "Belah ketupat memiliki 4 sisi sama panjang dan kedua diagonalnya berpotongan saling tegak lurus (90°)." },
+          { q: "Pada bingkai jendela masjid berbentuk persegi panjang, besar salah satu sudutnya adalah...", options: ["60°", "90°", "120°", "180°"], ans: 1, exp: "Setiap sudut pada persegi panjang adalah sudut siku-siku sebesar 90°." },
+          { q: "Mengapa bentuk persegi dan persegi panjang banyak digunakan pada shaf (barisan shalat) di masjid?", options: ["Agar garis shaf lurus, rapat, dan sejajar dengan sudut 90°", "Karena sudutnya lebih dari 360°", "Agar tidak memiliki sumbu simetri", "Karena sisi-sisinya tidak pernah sejajar"], ans: 0, exp: "Sudut siku-siku (90°) dan sisi yang sejajar memudahkan jamaah meluruskan dan merapatkan shaf." },
+          { q: "Sebuah trapesium sama kaki pada bagian atas mimbar memiliki sudut alas 65°. Besar sudut di bagian atasnya adalah...", options: ["65°", "90°", "115°", "125°"], ans: 2, exp: "Sudut berdekatan di antara dua sisi sejajar pada trapesium berjumlah 180°. Jadi 180° - 65° = 115°." }
+        ]
+      },
+      2: {
+        badge: "Pertemuan 2 • 3 JP (3 × 40 Menit)",
+        title: "Keliling & Luas Segitiga dan Segiempat (Karpet Shaf & Area Wudhu)",
+        goal: "Tujuan Pembelajaran: Menghitung keliling dan luas segitiga serta segiempat untuk menyelesaikan masalah kontekstual di lingkungan masjid.",
+        materiHtml: `
+          <p>Memahami <strong>keliling</strong> (panjang tepian) dan <strong>luas</strong> (ukuran bidang) sangat berguna dalam pengelolaan fasilitas ibadah seperti pemasangan karpet shaf, keramik area wudhu, atau pengecatan papan nama.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-3 text-xs">
+            <div class="p-3.5 rounded-xl t-subtle border space-y-1">
+              <h4 class="font-bold t-accent-text text-sm">Rumus Luas &amp; Keliling</h4>
+              <p>• <strong>Persegi:</strong> <em>L</em> = s &times; s, <em>K</em> = 4s</p>
+              <p>• <strong>Persegi Panjang:</strong> <em>L</em> = p &times; l, <em>K</em> = 2(p + l)</p>
+              <p>• <strong>Segitiga:</strong> <em>L</em> = &frac12; &times; a &times; t, <em>K</em> = a + b + c</p>
+              <p>• <strong>Trapesium:</strong> <em>L</em> = &frac12; &times; (a + b) &times; t</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-500/15 border border-amber-400/40 t-text space-y-1">
+              <h4 class="font-bold text-sm">Studi Kasus Karpet Shaf</h4>
+              <p>Jika ruang shalat berukuran <strong>12 m × 10 m</strong>, maka luasnya adalah <strong>120 m²</strong>.</p>
+              <p>Jika 1 gulung karpet masjid berukuran <strong>1,2 m × 6 m</strong> (luas 7,2 m²), maka dibutuhkan <code>120 / 7,2 ≈ 17 gulung</code> karpet.</p>
+            </div>
+          </div>
+        `,
+        quran: {
+          ref: "QS. Al-Qamar (54): 49",
+          arab: "إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ",
+          trans: "\"Sesungguhnya Kami menciptakan segala sesuatu menurut ukuran (qadar).\"",
+          connect: "Perhitungan keliling dan luas yang presisi memastikan pemanfaatan ruang masjid, sajadah, dan bahan bangunan tidak mubazir (boros), sejalan dengan perintah Islam untuk hidup terukur dan tidak berlebihan."
+        },
+        labSubtitle: "Simulasikan ukuran Ruang Shalat (Persegi Panjang) atau Atap Mihrab (Segitiga) untuk melihat perhitungan luas, keliling, dan kebutuhan karpet.",
+        canvasCaption: "Alat Peraga 2: Kalkulator Visual Luas Karpet Shaf & Keramik Masjid",
+        ggbUrl: "https://www.geogebra.org/geometry?embed",
+        ggbInstruction: "Buat persegi panjang dan segitiga di GeoGebra, lalu aktifkan fitur Area dan Distance/Length untuk membandingkan luas karpet dan keliling batas ruang.",
+        quiz: [
+          { q: "Ruang shalat utama sebuah mushola berbentuk persegi panjang berukuran 10 m × 8 m. Berapakah luas lantai ruang shalat tersebut?", options: ["36 m²", "40 m²", "80 m²", "160 m²"], ans: 2, exp: "Luas persegi panjang = p × l = 10 m × 8 m = 80 m²." },
+          { q: "Di sekeliling halaman masjid berbentuk persegi dengan sisi 15 m akan dipasang lampu taman. Berapakah keliling halaman tersebut?", options: ["30 m", "45 m", "60 m", "225 m"], ans: 2, exp: "Keliling persegi = 4 × s = 4 × 15 m = 60 m." },
+          { q: "Sebuah ornamen kayu berbentuk segitiga di atas mimbar memiliki alas 120 cm dan tinggi 80 cm. Luas ornamen tersebut adalah...", options: ["4.800 cm²", "9.600 cm²", "200 cm²", "400 cm²"], ans: 0, exp: "Luas segitiga = 1/2 × alas × tinggi = 1/2 × 120 × 80 = 4.800 cm²." },
+          { q: "Lantai tempat wudhu berukuran 4 m × 3 m akan dipasangi keramik persegi berukuran 50 cm × 50 cm (0,25 m²). Berapa buah keramik yang dibutuhkan?", options: ["24 buah", "36 buah", "48 buah", "60 buah"], ans: 2, exp: "Luas lantai = 4 × 3 = 12 m². Luas 1 keramik = 0,5 × 0,5 = 0,25 m². Jumlah keramik = 12 ÷ 0,25 = 48 buah." },
+          { q: "Sebuah karpet shaf memiliki luas 18 m² dan lebar 1,5 m. Berapakah panjang karpet tersebut?", options: ["10 m", "12 m", "15 m", "27 m"], ans: 1, exp: "Panjang = Luas ÷ Lebar = 18 ÷ 1,5 = 12 m." }
+        ]
+      },
+      3: {
+        badge: "Pertemuan 3 • 2 JP (2 × 40 Menit)",
+        title: "Gabungan Bangun Datar & Simetri Pola Mozaik Islami",
+        goal: "Tujuan Pembelajaran: Menghitung luas gabungan bangun datar serta menganalisis simetri lipat dan simetri putar pada pola mozaik Islami.",
+        materiHtml: `
+          <p>Seni arsitektur Islam klasik terkenal dengan pola mozaik geometris (<em>girih</em> atau bintang Islami) yang dibentuk dari pengulangan dan gabungan bangun datar yang simetris.</p>
+          <ul class="text-sm space-y-2 t-muted list-disc pl-5">
+            <li><strong>Gabungan Bangun Datar:</strong> Untuk mencari luas bentuk kompleks (misalnya pintu masjid yang terdiri dari persegi panjang di bawah dan segitiga di atas), pecah bangun menjadi bagian-bagian sederhana lalu jumlahkan luasnya.</li>
+            <li><strong>Simetri Lipat:</strong> Garis yang membagi bangun datar menjadi dua bagian yang sama persis saat dilipat (Persegi memiliki <strong>4</strong> sumbu simetri; Persegi panjang memiliki <strong>2</strong>).</li>
+            <li><strong>Simetri Putar:</strong> Banyaknya posisi bangun dapat menempati bingkainya kembali dalam satu putaran penuh 360° (misalnya bintang segi-8 memiliki simetri putar tingkat <strong>8</strong>).</li>
+          </ul>
+        `,
+        quran: {
+          ref: "QS. Al-Infitar (82): 7",
+          arab: "الَّذِي خَلَقَكَ فَسَوَّاكَ فَعَدَلَكَ",
+          trans: "\"Yang telah menciptakan kamu lalu menyempurnakan kejadianmu dan menjadikan (susunan tubuh)mu seimbang.\"",
+          connect: "Keseimbangan dan simetri pada pola mozaik Islami terinspirasi dari kesempurnaan dan kesimetrisan ciptaan Allah, sehingga menghadirkan ketenangan visual saat beribadah."
+        },
+        labSubtitle: "Atur jumlah lipatan simetri dan sudut rotasi (atau tekan Putar Otomatis) untuk membentuk pola bintang mozaik Islami secara langsung.",
+        canvasCaption: "Alat Peraga 3: Generator Pola Mozaik Simetris Islami (Girih)",
+        ggbUrl: "https://www.geogebra.org/geometry?embed",
+        ggbInstruction: "Gunakan tool Reflect about Line dan Rotate around Point di GeoGebra untuk menggandakan satu segitiga menjadi pola bintang simetris segi-8.",
+        quiz: [
+          { q: "Berapakah banyaknya sumbu simetri lipat pada sebuah ubin masjid berbentuk persegi?", options: ["2", "4", "6", "8"], ans: 1, exp: "Persegi memiliki 4 sumbu simetri lipat (2 garis tengah horizontal-vertikal dan 2 garis diagonal)." },
+          { q: "Pintu utama masjid berbentuk persegi panjang berukuran lebar 2 m dan tinggi 3 m, dengan hiasan segitiga di atasnya beralas 2 m dan tinggi 1 m. Luas total pintu tersebut adalah...", options: ["6 m²", "7 m²", "8 m²", "9 m²"], ans: 1, exp: "Luas persegi panjang = 2 × 3 = 6 m². Luas segitiga = 1/2 × 2 × 1 = 1 m². Total = 6 + 1 = 7 m²." },
+          { q: "Sebuah ornamen bintang Islami memiliki simetri putar tingkat 8. Berapakah sudut putar terkecil agar bintang tersebut kembali menempati bingkainya?", options: ["30°", "45°", "60°", "90°"], ans: 1, exp: "Sudut putar terkecil = 360° ÷ 8 = 45°." },
+          { q: "Bangun datar manakah yang memiliki 2 sumbu simetri lipat namun diagonalnya TIDAK saling tegak lurus?", options: ["Persegi", "Belah ketupat", "Persegi panjang", "Segitiga sama sisi"], ans: 2, exp: "Persegi panjang memiliki 2 sumbu simetri lipat, dan diagonalnya sama panjang tetapi tidak berpotongan tegak lurus (kecuali jika persegi)." },
+          { q: "Sebuah taman masjid berbentuk persegi berukuran 10 m × 10 m. Di tengahnya dibuat kolam ikan berbentuk persegi berukuran 4 m × 4 m. Luas taman rumput di luar kolam adalah...", options: ["16 m²", "64 m²", "84 m²", "100 m²"], ans: 2, exp: "Luas taman = 100 m², luas kolam = 16 m². Luas rumput = 100 - 16 = 84 m²." }
+        ]
+      },
+      4: {
+        badge: "Pertemuan 4 • 3 JP (3 × 40 Menit)",
+        title: "Proyek Mini: Merancang Denah Mushola Sekolah",
+        goal: "Tujuan Pembelajaran: Merancang denah gabungan bangun datar untuk mushola sekolah dan menghitung estimasi kapasitas jamaah secara akurat.",
+        materiHtml: `
+          <p>Pada pertemuan ini, kita menggabungkan seluruh konsep segitiga dan segiempat untuk merancang <strong>denah mushola sekolah</strong> yang fungsional.</p>
+          <div class="p-3.5 rounded-xl t-subtle border text-xs sm:text-sm space-y-1.5">
+            <p><strong>Standar Ruang Shalat Islami:</strong></p>
+            <p>• Satu orang jamaah membutuhkan ruang shalat rata-rata sekitar <strong>0,6 m (lebar) × 1,2 m (panjang ke belakang) = 0,72 m²</strong>.</p>
+            <p>• Denah mushola biasanya terdiri atas: <strong>Ruang Shalat Utama</strong> (persegi panjang), <strong>Mihrab Imam</strong> (trapesium atau persegi panjang kecil), dan <strong>Area Wudhu</strong> (persegi/persegi panjang).</p>
+          </div>
+          <p class="text-sm t-muted">Gunakan alat peraga studio denah di bawah untuk mengatur ukuran tiap ruang dan melihat estimasi kapasitas jamaahnya!</p>
+        `,
+        quran: {
+          ref: "QS. At-Taubah (9): 18",
+          arab: "إِنَّمَا يَعْمُرُ مَسَاجِدَ اللَّهِ مَنْ آمَنَ بِاللَّهِ وَالْيَوْمِ الْآخِرِ",
+          trans: "\"Sesungguhnya yang memakmurkan masjid-masjid Allah hanyalah orang-orang yang beriman kepada Allah dan hari akhir.\"",
+          connect: "Merancang denah mushola dengan perhitungan geometri yang matang adalah bagian dari ikhtiar memakmurkan rumah Allah agar nyaman, bersih, dan menampung jamaah secara optimal."
+        },
+        labSubtitle: "Rancang ukuran Ruang Shalat, Area Wudhu, dan Mihrab pada studio denah interaktif di bawah ini.",
+        canvasCaption: "Alat Peraga 4: Studio Denah Mushola Sekolah & Kalkulator Kapasitas Jamaah",
+        ggbUrl: "https://www.geogebra.org/geometry?embed",
+        ggbInstruction: "Gambarkan denah ruang shalat utama, mihrab, dan area wudhu pada grid GeoGebra dengan skala 1 satuan = 1 meter, lalu hitung luas totalnya.",
+        quiz: [
+          { q: "Ruang shalat mushola sekolah memiliki lebar 6 m dan panjang ke belakang 6 m. Jika 1 jamaah memerlukan lebar shaf 0,6 m dan panjang 1,2 m, berapa kapasitas maksimal jamaah?", options: ["30 orang", "40 orang", "50 orang", "60 orang"], ans: 2, exp: "Jumlah jamaah per shaf = 6 ÷ 0,6 = 10 orang. Jumlah shaf ke belakang = 6 ÷ 1,2 = 5 shaf. Total = 10 × 5 = 50 orang." },
+          { q: "Bagian mihrab imam berbentuk trapesium dengan sisi sejajar 3 m dan 2 m, serta tinggi (kedalaman) 2 m. Berapakah luas mihrab tersebut?", options: ["5 m²", "6 m²", "10 m²", "12 m²"], ans: 0, exp: "Luas trapesium = 1/2 × (3 + 2) × 2 = 5 m²." },
+          { q: "Jika Ruang Shalat Utama seluas 48 m², Mihrab 4 m², dan Tempat Wudhu 12 m², berapakah total luas bangunan mushola?", options: ["52 m²", "60 m²", "64 m²", "68 m²"], ans: 2, exp: "Total luas = 48 + 4 + 12 = 64 m²." },
+          { q: "Tempat wudhu berbentuk persegi panjang berukuran 4 m × 2,5 m akan dipasangi pagar pembatas di 3 sisinya (2 sisi lebar dan 1 sisi panjang). Panjang pagar yang dibutuhkan adalah...", options: ["6,5 m", "9 m", "10,5 m", "13 m"], ans: 1, exp: "2 sisi lebar + 1 sisi panjang = 2(2,5) + 4 = 5 + 4 = 9 m." },
+          { q: "Mengapa ruang shalat utama umumnya dirancang berbentuk persegi atau persegi panjang dibandingkan segitiga?", options: ["Agar panjang setiap shaf seragam dan tidak ada sudut sempit yang terbuang", "Karena segitiga tidak memiliki luas", "Karena persegi memiliki sudut 60°", "Agar arah kiblat berubah-ubah"], ans: 0, exp: "Bentuk persegi/persegi panjang membuat barisan shaf lurus merata dari kanan ke kiri tanpa menyisakan sudut lancip yang sulit diisi jamaah." }
+        ]
+      }
+    };
+
+    const examQuestions = [
+      { q: "Jumlah seluruh sudut dalam sebuah bangun segitiga selalu sebesar...", options: ["90°", "180°", "270°", "360°"], ans: 1, exp: "Setiap segitiga memiliki jumlah ketiga sudut dalam sebesar 180°." },
+      { q: "Sebuah hiasan kaligrafi berbentuk segitiga sama kaki memiliki dua sudut alas masing-masing 70°. Besar sudut puncaknya adalah...", options: ["35°", "40°", "50°", "70°"], ans: 1, exp: "Sudut puncak = 180° - (70° + 70°) = 40°." },
+      { q: "Bangun segiempat yang memiliki 4 sisi sama panjang, 4 sudut siku-siku (90°), dan 4 sumbu simetri lipat adalah...", options: ["Belah ketupat", "Persegi panjang", "Persegi", "Jajargenjang"], ans: 2, exp: "Hanya persegi yang memiliki keempat sisi sama panjang sekaligus keempat sudutnya 90°." },
+      { q: "Lantai ruang shalat berukuran 12 m × 9 m. Berapakah luas lantai ruang shalat tersebut?", options: ["42 m²", "84 m²", "108 m²", "120 m²"], ans: 2, exp: "Luas = p × l = 12 × 9 = 108 m²." },
+      { q: "Keliling halaman masjid berbentuk persegi panjang dengan panjang 20 m dan lebar 14 m adalah...", options: ["34 m", "68 m", "140 m", "280 m"], ans: 1, exp: "Keliling = 2 × (20 + 14) = 2 × 34 = 68 m." },
+      { q: "Sebuah atap mihrab berbentuk segitiga memiliki alas 4 m dan tinggi 2,5 m. Luas atap mihrab tersebut adalah...", options: ["5 m²", "6,5 m²", "10 m²", "12 m²"], ans: 0, exp: "Luas segitiga = 1/2 × 4 × 2,5 = 5 m²." },
+      { q: "Sebuah karpet shaf berukuran lebar 1,2 m dan panjang 12 m. Jika ruang shalat berukuran 12 m × 6 m, berapa gulung karpet yang dibutuhkan?", options: ["4 gulung", "5 gulung", "6 gulung", "8 gulung"], ans: 1, exp: "Lebar ruangan 6 m ÷ lebar karpet 1,2 m = 5 gulung karpet." },
+      { q: "Ornamen dinding berbentuk belah ketupat memiliki panjang diagonal masing-masing 16 cm dan 12 cm. Berapakah luasnya?", options: ["28 cm²", "56 cm²", "96 cm²", "192 cm²"], ans: 2, exp: "Luas belah ketupat = 1/2 × d1 × d2 = 1/2 × 16 × 12 = 96 cm²." },
+      { q: "Pola bintang Islami memiliki simetri putar tingkat 6. Sudut putar terkecil agar pola kembali tepat menempati bingkainya adalah...", options: ["45°", "60°", "90°", "120°"], ans: 1, exp: "360° ÷ 6 = 60°." },
+      { q: "Gabungan bangun ruang shalat (persegi panjang 8 m × 6 m) dan mihrab (persegi 2 m × 2 m) memiliki luas total...", options: ["48 m²", "50 m²", "52 m²", "56 m²"], ans: 2, exp: "Luas = (8 × 6) + (2 × 2) = 48 + 4 = 52 m²." },
+      { q: "Dalam ruang shalat berukuran lebar 7,2 m dan panjang ke belakang 4,8 m (1 jamaah = 0,6 m × 1,2 m), daya tampung maksimalnya adalah...", options: ["36 orang", "42 orang", "48 orang", "60 orang"], ans: 2, exp: "Per shaf = 7,2 ÷ 0,6 = 12 orang. Jumlah shaf = 4,8 ÷ 1,2 = 4 shaf. Total = 12 × 4 = 48 orang." },
+      { q: "Nilai Islam utama yang tercermin dari perhitungan ukuran bangun datar yang presisi dalam arsitektur masjid (QS. Al-Mulk: 3 & QS. Al-Qamar: 49) adalah...", options: ["Keteraturan, keseimbangan, dan tidak boros (mubazir)", "Mengutamakan kemewahan tanpa perhitungan", "Mengabaikan garis lurus pada shaf", "Membuat ruangan tanpa batas ukuran"], ans: 0, exp: "Ukuran yang tepat mencerminkan prinsip keseimbangan (tawazun), keteraturan, serta efisiensi agar bahan tidak mubazir." }
+    ];
+
+    let currentTab = 1;
+    let labMode = 'canvas';
+    const completedMeetings = new Set();
+    const quizSelections = { 1: {}, 2: {}, 3: {}, 4: {} };
+    const quizSubmitted = { 1: false, 2: false, 3: false, 4: false };
+    const examSelections = {};
+    let examSubmitted = false;
+
+    const labState = {
+      1: { shape: 'segitiga_samakaki', a: 140, b: 120 },
+      2: { mode: 'karpet', p: 12, l: 8 },
+      3: { symmetry: 8, rot: 0 },
+      4: { pShalat: 10, lShalat: 8, lWudhu: 3 }
+    };
+
+    let autoRotateTimer = null;
+    let timerSeconds = 25 * 60;
+    let timerInterval = null;
+    let timerRunning = false;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function updateProgressUI() {
+      const count = completedMeetings.size;
+      document.getElementById('progress-text').textContent = `${count} / 5 Selesai`;
+      document.getElementById('progress-bar').style.width = `${(count / 5) * 100}%`;
+      document.querySelectorAll('#progress-pills span').forEach(el => {
+        const id = Number(el.dataset.pill);
+        el.className = completedMeetings.has(id)
+          ? 'py-1 px-1 rounded bg-amber-400 text-slate-950 font-bold truncate'
+          : 'py-1 px-1 rounded bg-white/10 text-white/90 truncate';
+      });
+    }
+
+    function toggleInfoPanel(panelName) {
+      const wrapper = document.getElementById('info-panels-wrapper');
+      const tpPanel = document.getElementById('panel-tp');
+      const guidePanel = document.getElementById('panel-guide');
+
+      if (panelName === 'tp') {
+        const isOpen = !tpPanel.classList.contains('hidden');
+        guidePanel.classList.add('hidden');
+        tpPanel.classList.toggle('hidden', isOpen);
+        wrapper.classList.toggle('hidden', isOpen);
+      } else if (panelName === 'guide') {
+        const isOpen = !guidePanel.classList.contains('hidden');
+        tpPanel.classList.add('hidden');
+        guidePanel.classList.toggle('hidden', isOpen);
+        wrapper.classList.toggle('hidden', isOpen);
+      } else {
+        tpPanel.classList.add('hidden');
+        guidePanel.classList.add('hidden');
+        wrapper.classList.add('hidden');
+      }
+    }
+
+    // Apply Theme Globally
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const header = document.getElementById('hero-header');
+      const aside = document.getElementById('quran-aside');
+      header.classList.remove('hero-emerald', 'hero-nabawi', 'hero-andalusia');
+      header.classList.add(`hero-${theme}`);
+
+      aside.className = theme === 'nabawi'
+        ? 'bg-gradient-to-br from-slate-900 to-sky-950 text-white rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4 border border-sky-800/60 transition-all'
+        : theme === 'andalusia'
+          ? 'bg-gradient-to-br from-orange-950 to-amber-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4 border border-amber-700/50 transition-all'
+          : 'bg-gradient-to-br from-emerald-900 to-emerald-800 text-white rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4 border border-emerald-700/50 transition-all';
+
+      document.querySelectorAll('.theme-btn').forEach(b => {
+        b.className = b.dataset.theme === theme
+          ? 'theme-btn px-3 py-1 rounded-lg font-semibold bg-amber-400 text-slate-950 border border-amber-300 transition'
+          : 'theme-btn px-3 py-1 rounded-lg font-semibold bg-white/10 text-slate-200 border border-white/15 hover:bg-white/20 transition';
+      });
+    }
+
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyTheme(btn.dataset.theme);
+        showToast(`Tema ${btn.textContent} diterapkan ke seluruh web.`);
+      });
+    });
+
+    function switchTab(tabNum) {
+      if (autoRotateTimer) {
+        clearInterval(autoRotateTimer);
+        autoRotateTimer = null;
+      }
+      currentTab = tabNum;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const id = Number(btn.dataset.tab);
+        if (id === tabNum) {
+          btn.className = id === 5
+            ? 'tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-amber-600 text-white shadow-sm'
+            : 'tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 t-accent-btn shadow-sm';
+        } else {
+          btn.className = id === 5
+            ? 'tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-amber-500/15 text-amber-500 border border-amber-400/40 hover:opacity-85'
+            : 'tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 t-subtle border t-text hover:opacity-85';
+        }
+      });
+
+      const regularView = document.getElementById('regular-meeting-view');
+      const examView = document.getElementById('exam-view');
+
+      if (tabNum === 5) {
+        regularView.classList.add('hidden');
+        examView.classList.remove('hidden');
+        document.getElementById('banner-badge').textContent = 'Pertemuan 5 • 2 JP (2 × 40 Menit)';
+        document.getElementById('banner-title').textContent = 'Ulangan Akhir Bab: Segitiga & Segiempat';
+        document.getElementById('banner-goal').textContent = 'Asesmen sumatif seluruh bab (Pertemuan 1–4) dan refleksi pembelajaran Kurikulum Merdeka.';
+        updateBannerStatus(5);
+        renderExam();
+      } else {
+        examView.classList.add('hidden');
+        regularView.classList.remove('hidden');
+        const data = meetingsData[tabNum];
+        document.getElementById('banner-badge').textContent = data.badge;
+        document.getElementById('banner-title').textContent = data.title;
+        document.getElementById('banner-goal').textContent = data.goal;
+        updateBannerStatus(tabNum);
+
+        document.getElementById('materi-content').innerHTML = data.materiHtml;
+        document.getElementById('quran-ref').textContent = data.quran.ref;
+        document.getElementById('quran-arab').textContent = data.quran.arab;
+        document.getElementById('quran-trans').textContent = data.quran.trans;
+        document.getElementById('quran-connect').textContent = data.quran.connect;
+
+        document.getElementById('lab-subtitle').textContent = data.labSubtitle;
+        document.getElementById('canvas-caption').textContent = data.canvasCaption;
+        document.getElementById('ggb-instruction').textContent = data.ggbInstruction;
+        if (labMode === 'ggb') {
+          document.getElementById('geogebra-frame').src = data.ggbUrl;
+        }
+
+        renderLabControls(tabNum);
+        drawLabCanvas(tabNum);
+        renderQuiz(tabNum);
+      }
+    }
+
+    function updateBannerStatus(tabNum) {
+      const badge = document.getElementById('banner-status');
+      if (completedMeetings.has(tabNum)) {
+        badge.textContent = 'Selesai Dikerjakan';
+        badge.className = 'px-3 py-1.5 rounded-lg text-xs font-bold t-accent-soft border';
+      } else {
+        badge.textContent = 'Belum Dikerjakan';
+        badge.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold t-subtle border t-muted';
+      }
+    }
+
+    function setLabMode(mode) {
+      labMode = mode;
+      const canvasPanel = document.getElementById('canvas-lab-panel');
+      const ggbPanel = document.getElementById('geogebra-panel');
+      const btnCanvas = document.getElementById('mode-canvas-btn');
+      const btnGgb = document.getElementById('mode-ggb-btn');
+
+      if (mode === 'canvas') {
+        canvasPanel.classList.remove('hidden');
+        ggbPanel.classList.add('hidden');
+        btnCanvas.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold t-accent-btn shadow-sm transition';
+        btnGgb.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold t-muted hover:opacity-80 transition';
+        drawLabCanvas(currentTab);
+      } else {
+        canvasPanel.classList.add('hidden');
+        ggbPanel.classList.remove('hidden');
+        btnGgb.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold t-accent-btn shadow-sm transition';
+        btnCanvas.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold t-muted hover:opacity-80 transition';
+        const frame = document.getElementById('geogebra-frame');
+        if (!frame.src && meetingsData[currentTab]) {
+          frame.src = meetingsData[currentTab].ggbUrl;
+        }
+      }
+    }
+
+    function renderLabControls(tabNum) {
+      const container = document.getElementById('lab-controls');
+      const s = labState[tabNum];
+
+      if (tabNum === 1) {
+        container.innerHTML = `
+          <div>
+            <label class="block text-xs font-bold t-text mb-1">Pilih Bangun Datar Ornamen:</label>
+            <select id="ctrl-shape" class="w-full rounded-lg border t-input px-3 py-2 text-sm">
+              <option value="segitiga_samakaki" ${s.shape === 'segitiga_samakaki' ? 'selected' : ''}>Segitiga Sama Kaki (Bingkai Mihrab)</option>
+              <option value="persegi" ${s.shape === 'persegi' ? 'selected' : ''}>Persegi (Ubin Lantai)</option>
+              <option value="belah_ketupat" ${s.shape === 'belah_ketupat' ? 'selected' : ''}>Belah Ketupat (Motif Dinding)</option>
+              <option value="trapesium" ${s.shape === 'trapesium' ? 'selected' : ''}>Trapesium Sama Kaki (Mimbar)</option>
+            </select>
+          </div>
+          <div>
+            <label class="flex justify-between text-xs font-semibold t-text mb-1">
+              <span>Lebar / Alas</span><span id="val-a">${s.a} cm</span>
+            </label>
+            <input id="ctrl-a" type="range" min="80" max="220" value="${s.a}" class="w-full" />
+          </div>
+          <div>
+            <label class="flex justify-between text-xs font-semibold t-text mb-1">
+              <span>Tinggi</span><span id="val-b">${s.b} cm</span>
+            </label>
+            <input id="ctrl-b" type="range" min="70" max="180" value="${s.b}" class="w-full" />
+          </div>
+        `;
+        document.getElementById('ctrl-shape').addEventListener('change', e => { s.shape = e.target.value; drawLabCanvas(1); });
+        document.getElementById('ctrl-a').addEventListener('input', e => { s.a = Number(e.target.value); document.getElementById('val-a').textContent = `${s.a} cm`; drawLabCanvas(1); });
+        document.getElementById('ctrl-b').addEventListener('input', e => { s.b = Number(e.target.value); document.getElementById('val-b').textContent = `${s.b} cm`; drawLabCanvas(1); });
+      } else if (tabNum === 2) {
+        container.innerHTML = `
+          <div>
+            <label class="block text-xs font-bold t-text mb-1">Objek Perhitungan:</label>
+            <select id="ctrl-mode2" class="w-full rounded-lg border t-input px-3 py-2 text-sm">
+              <option value="karpet" ${s.mode === 'karpet' ? 'selected' : ''}>Ruang Shalat &amp; Karpet Shaf (Persegi Panjang)</option>
+              <option value="mihrab" ${s.mode === 'mihrab' ? 'selected' : ''}>Ornamen Atap Mihrab (Segitiga)</option>
+            </select>
+          </div>
+          <div>
+            <label class="flex justify-between text-xs font-semibold t-text mb-1">
+              <span>Panjang / Alas</span><span id="val-p2">${s.p} m</span>
+            </label>
+            <input id="ctrl-p2" type="range" min="4" max="20" value="${s.p}" class="w-full" />
+          </div>
+          <div>
+            <label class="flex justify-between text-xs font-semibold t-text mb-1">
+              <span>Lebar / Tinggi</span><span id="val-l2">${s.l} m</span>
+            </label>
+            <input id="ctrl-l2" type="range" min="3" max="14" value="${s.l}" class="w-full" />
+          </div>
+        `;
+        document.getElementById('ctrl-mode2').addEventListener('change', e => { s.mode = e.target.value; drawLabCanvas(2); });
+        document.getElementById('ctrl-p2').addEventListener('input', e => { s.p = Number(e.target.value); document.getElementById('val-p2').textContent = `${s.p} m`; drawLabCanvas(2); });
+        document.getElementById('ctrl-l2').addEventListener('input', e => { s.l = Number(e.target.value); document.getElementById('val-l2').textContent = `${s.l} m`; drawLabCanvas(2); });
+      } else if (tabNum === 3) {
+        container.innerHTML = `
+          <div>
+            <label class="flex justify-between text-xs font-semibold t-text mb-1">
+              <span>Tingkat Simetri Bintang (Lipatan)</span><span id="val-sym">${s.symmetry} Lipatan</span>
+            </label>
+            <input id="ctrl-sym" type="range" min="4" max="12" step="2" value="${s.symmetry}" class="w-full" />
+          </div>
+          <div>
+            <label class="flex justify-between text-xs font-semibold t-text mb-1">
+              <span>Sudut Rotasi Pola</span><span id="val-rot">${s.rot}°</span>
+            </label>
+            <input id="ctrl-rot" type="range" min="0" max="360" step="5" value="${s.rot}" class="w-full" />
+          </div>
+          <button type="button" id="btn-autorotate" class="w-full py-2 rounded-lg text-xs font-bold t-accent-btn transition">
+            Putar Otomatis Simetri
+          </button>
+        `;
+        document.getElementById('ctrl-sym').addEventListener('input', e => { s.symmetry = Number(e.target.value); document.getElementById('val-sym').textContent = `${s.symmetry} Lipatan`; drawLabCanvas(3); });
+        document.getElementById('ctrl-rot').addEventListener('input', e => { s.rot = Number(e.target.value); document.getElementById('val-rot').textContent = `${s.rot}°`; drawLabCanvas(3); });
+        document.getElementById('btn-autorotate').addEventListener('click', () => {
+          const btn = document.getElementById('btn-autorotate');
+          if (autoRotateTimer) {
+            clearInterval(autoRotateTimer);
+            autoRotateTimer = null;
+            btn.textContent = 'Putar Otomatis Simetri';
+          } else {
+            btn.textContent = 'Jeda Putaran';
+            autoRotateTimer = setInterval(() => {
+              s.rot = (s.rot + 3) % 360;
+              const rInput = document.getElementById('ctrl-rot');
+              const rVal = document.getElementById('val-rot');
+              if (rInput && rVal) {
+                rInput.value = s.rot;
+                rVal.textContent = `${s.rot}°`;
+              }
+              drawLabCanvas(3);
+            }, 40);
+          }
+        });
+      } else if (tabNum === 4) {
+        container.innerHTML = `
+          <div>
+            <label class="flex justify-between text-xs font-semibold t-text mb-1">
+              <span>Panjang Ruang Shalat</span><span id="val-ps">${s.pShalat} m</span>
+            </label>
+            <input id="ctrl-ps" type="range" min="6" max="16" value="${s.pShalat}" class="w-full" />
+          </div>
+          <div>
+            <label class="flex justify-between text-xs font-semibold t-text mb-1">
+              <span>Lebar Ruang Shalat</span><span id="val-ls">${s.lShalat} m</span>
+            </label>
+            <input id="ctrl-ls" type="range" min="5" max="12" value="${s.lShalat}" class="w-full" />
+          </div>
+          <div>
+            <label class="flex justify-between text-xs font-semibold t-text mb-1">
+              <span>Lebar Area Wudhu (Samping)</span><span id="val-lw">${s.lWudhu} m</span>
+            </label>
+            <input id="ctrl-lw" type="range" min="2" max="5" value="${s.lWudhu}" class="w-full" />
+          </div>
+        `;
+        document.getElementById('ctrl-ps').addEventListener('input', e => { s.pShalat = Number(e.target.value); document.getElementById('val-ps').textContent = `${s.pShalat} m`; drawLabCanvas(4); });
+        document.getElementById('ctrl-ls').addEventListener('input', e => { s.lShalat = Number(e.target.value); document.getElementById('val-ls').textContent = `${s.lShalat} m`; drawLabCanvas(4); });
+        document.getElementById('ctrl-lw').addEventListener('input', e => { s.lWudhu = Number(e.target.value); document.getElementById('val-lw').textContent = `${s.lWudhu} m`; drawLabCanvas(4); });
+      }
+    }
+
+    function drawLabCanvas(tabNum) {
+      const canvas = document.getElementById('geo-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.max(300, rect.width || 560);
+      const h = 330;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 24) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y < h; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+      const readout = document.getElementById('lab-readout');
+      const s = labState[tabNum];
+      const cx = w / 2;
+      const cy = h / 2;
+
+      if (tabNum === 1) {
+        ctx.strokeStyle = '#fbbf24';
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
+        ctx.lineWidth = 3;
+
+        if (s.shape === 'segitiga_samakaki') {
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - s.b / 2);
+          ctx.lineTo(cx - s.a / 2, cy + s.b / 2);
+          ctx.lineTo(cx + s.a / 2, cy + s.b / 2);
+          ctx.closePath();
+          ctx.fill(); ctx.stroke();
+          const baseAngle = Math.round(Math.atan2(s.b, s.a / 2) * 180 / Math.PI);
+          const topAngle = 180 - 2 * baseAngle;
+          readout.innerHTML = `<p class="font-bold t-accent-text">Sifat Segitiga Sama Kaki:</p><p class="t-text">Sudut Alas: <strong>${baseAngle}°</strong> &amp; <strong>${baseAngle}°</strong></p><p class="t-text">Sudut Puncak: <strong>${topAngle}°</strong> (Total = <strong>180°</strong>)</p>`;
+        } else if (s.shape === 'persegi') {
+          const side = Math.min(s.a, s.b);
+          ctx.beginPath(); ctx.rect(cx - side / 2, cy - side / 2, side, side); ctx.fill(); ctx.stroke();
+          readout.innerHTML = `<p class="font-bold t-accent-text">Sifat Persegi (Sisi = ${side} cm):</p><p class="t-text">4 sisi sama panjang, 4 sudut siku-siku (<strong>90°</strong>).</p><p class="t-text">Total Sudut = <strong>360°</strong> • Sumbu Simetri = <strong>4</strong></p>`;
+        } else if (s.shape === 'belah_ketupat') {
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - s.b / 2); ctx.lineTo(cx + s.a / 2, cy);
+          ctx.lineTo(cx, cy + s.b / 2); ctx.lineTo(cx - s.a / 2, cy);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.setLineDash([5, 5]); ctx.strokeStyle = '#94a3b8';
+          ctx.beginPath(); ctx.moveTo(cx, cy - s.b / 2); ctx.lineTo(cx, cy + s.b / 2);
+          ctx.moveTo(cx - s.a / 2, cy); ctx.lineTo(cx + s.a / 2, cy); ctx.stroke(); ctx.setLineDash([]);
+          readout.innerHTML = `<p class="font-bold t-accent-text">Sifat Belah Ketupat:</p><p class="t-text">Diagonal 1 = <strong>${s.a} cm</strong>, Diagonal 2 = <strong>${s.b} cm</strong></p><p class="t-text">Diagonal berpotongan tegak lurus (<strong>90°</strong>).</p>`;
+        } else {
+          const topW = s.a * 0.55;
+          ctx.beginPath();
+          ctx.moveTo(cx - topW / 2, cy - s.b / 2); ctx.lineTo(cx + topW / 2, cy - s.b / 2);
+          ctx.lineTo(cx + s.a / 2, cy + s.b / 2); ctx.lineTo(cx - s.a / 2, cy + s.b / 2);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+          readout.innerHTML = `<p class="font-bold t-accent-text">Sifat Trapesium Sama Kaki:</p><p class="t-text">Memiliki sepasang sisi sejajar (atas &amp; bawah).</p><p class="t-text">Sudut alas sama besar • Total sudut = <strong>360°</strong></p>`;
+        }
+      } else if (tabNum === 2) {
+        const scale = 12;
+        const rw = s.p * scale;
+        const rh = s.l * scale;
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2.5;
+
+        if (s.mode === 'karpet') {
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
+          ctx.fillRect(cx - rw / 2, cy - rh / 2, rw, rh);
+          ctx.strokeRect(cx - rw / 2, cy - rh / 2, rw, rh);
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+          ctx.lineWidth = 1;
+          const shafStep = 1.2 * scale;
+          for (let y = cy - rh / 2 + shafStep; y < cy + rh / 2; y += shafStep) {
+            ctx.beginPath(); ctx.moveTo(cx - rw / 2, y); ctx.lineTo(cx + rw / 2, y); ctx.stroke();
+          }
+          const luas = s.p * s.l;
+          const kel = 2 * (s.p + s.l);
+          const jumlahShaf = Math.floor(s.l / 1.2);
+          readout.innerHTML = `<p class="font-bold t-accent-text">Hasil Ruang Shalat (${s.p} m × ${s.l} m):</p><p class="t-text">Luas Lantai: <strong>${luas} m²</strong></p><p class="t-text">Keliling Ruang: <strong>${kel} m</strong></p><p class="t-text">Perkiraan Garis Shaf (1,2 m): <strong>${jumlahShaf} shaf</strong></p>`;
+        } else {
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.22)';
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - rh / 2); ctx.lineTo(cx - rw / 2, cy + rh / 2); ctx.lineTo(cx + rw / 2, cy + rh / 2);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+          const luas = 0.5 * s.p * s.l;
+          readout.innerHTML = `<p class="font-bold t-accent-text">Hasil Ornamen Segitiga:</p><p class="t-text">Alas = <strong>${s.p} m</strong>, Tinggi = <strong>${s.l} m</strong></p><p class="t-text">Luas = ½ × ${s.p} × ${s.l} = <strong>${luas.toFixed(1)} m²</strong></p>`;
+        }
+      } else if (tabNum === 3) {
+        const n = s.symmetry;
+        const rad = (s.rot * Math.PI) / 180;
+        const radius = 105;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rad);
+        for (let i = 0; i < n; i++) {
+          ctx.save();
+          ctx.rotate((i * 2 * Math.PI) / n);
+          ctx.beginPath();
+          ctx.moveTo(0, 0); ctx.lineTo(28, -radius * 0.55); ctx.lineTo(0, -radius); ctx.lineTo(-28, -radius * 0.55);
+          ctx.closePath();
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(16, 185, 129, 0.4)' : 'rgba(251, 191, 36, 0.35)';
+          ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
+          ctx.fill(); ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+        const angleStep = (360 / n).toFixed(1);
+        readout.innerHTML = `<p class="font-bold t-accent-text">Analisis Pola Mozaik Islami:</p><p class="t-text">Simetri Putar: Tingkat <strong>${n}</strong></p><p class="t-text">Sudut Putar Terkecil: 360° ÷ ${n} = <strong>${angleStep}°</strong></p><p class="t-text">Sudut Rotasi Saat Ini: <strong>${s.rot}°</strong></p>`;
+      } else if (tabNum === 4) {
+        const scale = 14;
+        const wShalat = s.pShalat * scale;
+        const hShalat = s.lShalat * scale;
+        const wWudhu = s.lWudhu * scale;
+        const totalW = wShalat + wWudhu + 24;
+        const startX = cx - totalW / 2;
+        const startY = cy - hShalat / 2;
+
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.3)';
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 2.5;
+        ctx.fillRect(startX, startY, wShalat, hShalat);
+        ctx.strokeRect(startX, startY, wShalat, hShalat);
+
+        const mihrabW = 42;
+        const mihrabH = 20;
+        ctx.fillStyle = 'rgba(251, 191, 36, 0.35)';
+        ctx.strokeStyle = '#fbbf24';
+        ctx.fillRect(startX + wShalat / 2 - mihrabW / 2, startY - mihrabH, mihrabW, mihrabH);
+        ctx.strokeRect(startX + wShalat / 2 - mihrabW / 2, startY - mihrabH, mihrabW, mihrabH);
+
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+        ctx.strokeStyle = '#38bdf8';
+        ctx.fillRect(startX + wShalat + 12, startY, wWudhu, hShalat * 0.7);
+        ctx.strokeRect(startX + wShalat + 12, startY, wWudhu, hShalat * 0.7);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`Ruang Shalat (${s.pShalat}×${s.lShalat}m)`, startX + wShalat / 2, startY + hShalat / 2);
+        ctx.fillText('Mihrab', startX + wShalat / 2, startY - 6);
+        ctx.fillText('Wudhu', startX + wShalat + 12 + wWudhu / 2, startY + (hShalat * 0.7) / 2);
+
+        const luasShalat = s.pShalat * s.lShalat;
+        const luasWudhu = Number((s.lWudhu * (s.lShalat * 0.7)).toFixed(1));
+        const luasMihrab = 4;
+        const perShaf = Math.floor(s.pShalat / 0.6);
+        const jmlShaf = Math.floor(s.lShalat / 1.2);
+        const kapasitas = perShaf * jmlShaf;
+
+        readout.innerHTML = `<p class="font-bold t-accent-text">Rekap Denah Mushola Sekolah:</p><p class="t-text">Shalat: <strong>${luasShalat} m²</strong> | Wudhu: <strong>${luasWudhu} m²</strong> | Mihrab: <strong>${luasMihrab} m²</strong></p><p class="t-text">Total Luas Bangunan: <strong>${(luasShalat + luasWudhu + luasMihrab).toFixed(1)} m²</strong></p><p class="t-text">Kapasitas Jamaah: <strong>${kapasitas} orang</strong> (${jmlShaf} shaf × ${perShaf} orang)</p>`;
+      }
+    }
+
+    function renderQuiz(tabNum) {
+      const data = meetingsData[tabNum];
+      document.getElementById('quiz-meeting-num').textContent = tabNum;
+      const container = document.getElementById('quiz-container');
+      const sel = quizSelections[tabNum];
+      const submitted = quizSubmitted[tabNum];
+
+      container.innerHTML = data.quiz.map((item, idx) => {
+        const chosen = sel[idx];
+        return `
+          <div class="p-4 rounded-xl border ${submitted ? (chosen === item.ans ? 'border-emerald-400 bg-emerald-500/10' : 'border-rose-400 bg-rose-500/10') : 't-subtle'}">
+            <p class="text-sm font-semibold t-text mb-3">${idx + 1}. ${item.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${item.options.map((opt, optIdx) => {
+                let optClass = 't-surface border t-text hover:opacity-85';
+                if (chosen === optIdx && !submitted) {
+                  optClass = 't-accent-btn border border-transparent font-semibold';
+                } else if (submitted) {
+                  if (optIdx === item.ans) optClass = 'bg-emerald-600 border-emerald-600 text-white font-semibold';
+                  else if (chosen === optIdx && chosen !== item.ans) optClass = 'bg-rose-600 border-rose-600 text-white';
+                }
+                return `<button type="button" data-q="${idx}" data-opt="${optIdx}" ${submitted ? 'disabled' : ''} class="quiz-opt-btn text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ${optClass}"><span class="font-bold mr-1.5">${String.fromCharCode(65 + optIdx)}.</span>${opt}</button>`;
+              }).join('')}
+            </div>
+            ${submitted ? `<p class="mt-3 text-xs t-text t-surface border rounded-lg p-2.5"><strong>Pembahasan:</strong> ${item.exp}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (quizSubmitted[tabNum]) return;
+          quizSelections[tabNum][Number(btn.dataset.q)] = Number(btn.dataset.opt);
+          renderQuiz(tabNum);
+        });
+      });
+
+      const scoreBadge = document.getElementById('quiz-score-badge');
+      const feedbackMsg = document.getElementById('quiz-feedback-msg');
+      if (submitted) {
+        let correct = 0;
+        data.quiz.forEach((item, idx) => { if (sel[idx] === item.ans) correct++; });
+        const score = Math.round((correct / data.quiz.length) * 100);
+        scoreBadge.textContent = `Skor Quiz: ${score} (${correct}/${data.quiz.length} Benar)`;
+        scoreBadge.classList.remove('hidden');
+        feedbackMsg.textContent = score >= 80
+          ? 'Luar biasa! Anda siap melanjutkan ke pertemuan berikutnya.'
+          : 'Bagus! Pelajari kembali pembahasan di atas sebelum lanjut.';
+      } else {
+        scoreBadge.classList.add('hidden');
+        feedbackMsg.textContent = `Terjawab ${Object.keys(sel).length} dari ${data.quiz.length} soal.`;
+      }
+    }
+
+    document.getElementById('quiz-submit-btn').addEventListener('click', () => {
+      const data = meetingsData[currentTab];
+      const sel = quizSelections[currentTab];
+      if (Object.keys(sel).length < data.quiz.length) {
+        showToast('Harap jawab semua 5 soal quiz terlebih dahulu.');
+        return;
+      }
+      quizSubmitted[currentTab] = true;
+      completedMeetings.add(currentTab);
+      updateProgressUI();
+      updateBannerStatus(currentTab);
+      renderQuiz(currentTab);
+      showToast(`Quiz Pertemuan ${currentTab} selesai diperiksa!`);
+    });
+
+    document.getElementById('quiz-reset-btn').addEventListener('click', () => {
+      quizSelections[currentTab] = {};
+      quizSubmitted[currentTab] = false;
+      renderQuiz(currentTab);
+      showToast('Quiz direset. Silakan kerjakan ulang.');
+    });
+
+    function renderExam() {
+      const container = document.getElementById('exam-questions-container');
+      container.innerHTML = examQuestions.map((item, idx) => {
+        const chosen = examSelections[idx];
+        return `
+          <div class="p-4 sm:p-5 rounded-xl border ${examSubmitted ? (chosen === item.ans ? 'border-emerald-400 bg-emerald-500/10' : 'border-rose-400 bg-rose-500/10') : 't-subtle'}">
+            <p class="text-sm sm:text-base font-semibold t-text mb-3">${idx + 1}. ${item.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${item.options.map((opt, optIdx) => {
+                let cls = 't-surface border t-text hover:opacity-85';
+                if (chosen === optIdx && !examSubmitted) cls = 'bg-amber-600 border-amber-600 text-white font-semibold';
+                else if (examSubmitted) {
+                  if (optIdx === item.ans) cls = 'bg-emerald-600 border-emerald-600 text-white font-semibold';
+                  else if (chosen === optIdx && chosen !== item.ans) cls = 'bg-rose-600 border-rose-600 text-white';
+                }
+                return `<button type="button" data-eq="${idx}" data-eopt="${optIdx}" ${examSubmitted ? 'disabled' : ''} class="exam-opt-btn text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ${cls}"><span class="font-bold mr-1.5">${String.fromCharCode(65 + optIdx)}.</span>${opt}</button>`;
+              }).join('')}
+            </div>
+            ${examSubmitted ? `<p class="mt-3 text-xs t-text t-surface border rounded-lg p-2.5"><strong>Pembahasan:</strong> ${item.exp}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.exam-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (examSubmitted) return;
+          examSelections[Number(btn.dataset.eq)] = Number(btn.dataset.eopt);
+          renderExam();
+        });
+      });
+
+      const statusMsg = document.getElementById('exam-status-msg');
+      if (!examSubmitted) {
+        statusMsg.textContent = `Terjawab ${Object.keys(examSelections).length} dari ${examQuestions.length} soal ulangan.`;
+      }
+    }
+
+    document.getElementById('exam-submit-btn').addEventListener('click', () => {
+      if (Object.keys(examSelections).length < examQuestions.length) {
+        showToast('Harap lengkapi seluruh 12 soal ulangan terlebih dahulu.');
+        return;
+      }
+      examSubmitted = true;
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('exam-timer-toggle').textContent = 'Selesai';
+      }
+
+      let correct = 0;
+      examQuestions.forEach((item, idx) => { if (examSelections[idx] === item.ans) correct++; });
+      const score = Math.round((correct / examQuestions.length) * 100);
+      const passed = score >= 75;
+
+      const box = document.getElementById('exam-result-box');
+      box.classList.remove('hidden');
+      box.className = passed
+        ? 'mt-5 rounded-2xl p-5 border border-emerald-400 bg-emerald-500/15 t-text'
+        : 'mt-5 rounded-2xl p-5 border border-amber-400 bg-amber-500/15 t-text';
+      box.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider">${passed ? 'Selamat! Tuntas Kurikulum Merdeka' : 'Perlu Penguatan Materi'}</p>
+            <h4 class="text-2xl font-extrabold mt-1">Nilai Ulangan Akhir Bab: ${score} / 100</h4>
+            <p class="text-sm mt-1">Jawaban Benar: <strong>${correct} dari ${examQuestions.length} soal</strong> (KKM: 75).</p>
+          </div>
+          <span class="px-4 py-2 rounded-xl text-sm font-bold ${passed ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white'}">
+            ${passed ? 'TUNTAS' : 'REMEDIAL'}
+          </span>
+        </div>
+      `;
+
+      completedMeetings.add(5);
+      updateProgressUI();
+      updateBannerStatus(5);
+      document.getElementById('exam-status-msg').textContent = 'Ulangan telah dikumpulkan. Simak pembahasan di bawah setiap soal.';
+      renderExam();
+      showToast(`Nilai Ulangan Akhir Bab Anda: ${score}`);
+    });
+
+    document.getElementById('exam-reset-btn').addEventListener('click', () => {
+      Object.keys(examSelections).forEach(k => delete examSelections[k]);
+      examSubmitted = false;
+      document.getElementById('exam-result-box').classList.add('hidden');
+      if (timerInterval) clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = 25 * 60;
+      document.getElementById('exam-timer').textContent = '25:00';
+      document.getElementById('exam-timer-toggle').textContent = 'Mulai Timer';
+      renderExam();
+      showToast('Ulangan direset.');
+    });
+
+    document.getElementById('exam-timer-toggle').addEventListener('click', () => {
+      if (examSubmitted) return;
+      const btn = document.getElementById('exam-timer-toggle');
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        btn.textContent = 'Lanjut Timer';
+      } else {
+        timerRunning = true;
+        btn.textContent = 'Jeda Timer';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+            const s = String(timerSeconds % 60).padStart(2, '0');
+            document.getElementById('exam-timer').textContent = `${m}:${s}`;
+          } else {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            showToast('Waktu ulangan habis!');
+          }
+        }, 1000);
+      }
+    });
+
+    document.getElementById('toggle-tp-btn').addEventListener('click', () => toggleInfoPanel('tp'));
+    document.getElementById('toggle-guide-btn').addEventListener('click', () => toggleInfoPanel('guide'));
+    document.getElementById('close-tp-btn').addEventListener('click', () => toggleInfoPanel('none'));
+    document.getElementById('close-guide-btn').addEventListener('click', () => toggleInfoPanel('none'));
+
+    document.getElementById('toggle-formula-btn').addEventListener('click', () => {
+      const box = document.getElementById('quick-formula-box');
+      const btn = document.getElementById('toggle-formula-btn');
+      const hidden = box.classList.contains('hidden');
+      if (hidden) {
+        box.classList.remove('hidden');
+        btn.textContent = 'Sembunyikan Rumus Cepat';
+      } else {
+        box.classList.add('hidden');
+        btn.textContent = 'Lihat Rumus Cepat';
+      }
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(Number(btn.dataset.tab)));
+    });
+    document.getElementById('mode-canvas-btn').addEventListener('click', () => setLabMode('canvas'));
+    document.getElementById('mode-ggb-btn').addEventListener('click', () => setLabMode('ggb'));
+    window.addEventListener('resize', () => {
+      if (currentTab !== 5 && labMode === 'canvas') drawLabCanvas(currentTab);
+    });
+
+    window.onload = () => {
+      applyTheme('emerald');
+      switchTab(1);
+      updateProgressUI();
+    };
+  </script>
+</body>
+</html>
